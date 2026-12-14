@@ -1,0 +1,249 @@
+.fd .nr-list h3 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.nr {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 14px;
+  container-type: inline-size;
+}
+.nr-head,
+.nr-controls,
+.nr-foot,
+.nr-url,
+.nr-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nr-head strong {
+  font-size: 16px;
+}
+.nr-head small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.nr-icon {
+  display: grid;
+  place-items: center;
+  background: #edf3f5;
+  border-radius: 9px;
+  color: #37586d;
+  width: 39px;
+  height: 39px;
+}
+.nr-state {
+  font-size: 13px;
+  color: #85521b;
+  gap: 6px;
+}
+.nr-state.healthy {
+  color: var(--teal);
+}
+.nr-state:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.fd .nr .nr-controls button {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.nr-readings,
+.nr-more {
+  display: grid;
+  grid-template-columns: minmax(232px, 1.65fr) repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px 0 10px;
+  padding: 12px 16px;
+  background: #f4f8f9;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.nr dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.nr dd {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+.nr-more {
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  padding: 0;
+}
+.nr-more dd,
+.nr-url {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: ui-monospace, monospace;
+}
+.nr-url {
+  gap: 4px;
+}
+.fd .nr .nr-url button {
+  min-height: 26px;
+  min-width: 26px;
+  display: inline-grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 2px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.nr-url svg {
+  width: 15px;
+  height: 15px;
+}
+.fd .nr details:not(.grph-panel *) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+}
+.nr-foot {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+}
+.nr-foot details[open] {
+  width: 100%;
+}
+.nr-confirm {
+  margin: 0 0 20px;
+}
+@container (max-width:680px) {
+  .nr-readings {
+    grid-template-columns: 1.55fr 1fr;
+  }
+  .nr-controls:not(:empty) {
+    width: 100%;
+  }
+}
+@container (max-width:470px) {
+  .nr-readings {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+  }
+  .nr-readings > div:first-child {
+    grid-column: span 2;
+  }
+  .nr-more {
+    grid-template-columns: 1fr;
+  }
+  .nr-icon {
+    display: none;
+  }
+  .nr-head .fd-grow {
+    min-width: 55%;
+  }
+}
+
+.nr-head .fd-grow {
+  flex: 1;
+  min-width: 155px;
+}
+.fd .nr-head small:last-child {
+  margin-top: 2px;
+}
+.fd .nr dd {
+  color: var(--ink);
+}
+.nr-controls:empty {
+  display: none;
+}
+.nr-controls small {
+  font-size: 12px;
+}
+.fd .fd-box .node-services {
+  min-width: 0;
+  margin: 8px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 12px;
+}
+.fd .node-services legend {
+  padding: 0 6px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.fd .node-services svg {
+  display: inline;
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  color: var(--teal);
+}
+.fd .node-services .fd-check {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.fd .node-services .fd-check small {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.fd .node-services button[type="button"] {
+  color: var(--teal);
+  font-size: 13px;
+  min-height: 32px;
+  padding: 6px 12px;
+}
+.nr-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.nr-services b {
+  color: var(--teal);
+  font-weight: 550;
+}
+.nr-services .exposed {
+  color: #ae3c1b;
+}
+.nr-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.fd :is(.nr-wallet, .nr-explorer) {
+  background: #f4f8f9;
+  border-radius: 8px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.fd :is(.nr-wallet, .nr-explorer) > strong {
+  font-size: 15px;
+}
+.fd :is(.nr-wallet, .nr-explorer) p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.fd :is(.nr-wallet, .nr-explorer) .nr-url > span {
+  user-select: all;
+}

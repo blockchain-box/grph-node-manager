@@ -1,0 +1,79 @@
+{
+  "name": "@grph-net/node-manager",
+  "version": "1.1.0",
+  "description": "GRPH node lifecycle, Foundation dashboard and operator CLI",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "grph-node-manager": "./dist/cli.js",
+    "grph-provision": "./dist/provision-cli.js"
+  },
+  "files": [
+    "dist",
+    "guide/*.png",
+    "dashboard",
+    "ui"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./enrollment": "./dist/enrollment.js",
+    "./provision": "./dist/provision.js",
+    "./guide": "./dist/guide.js",
+    "./panel": "./dist/panel.js",
+    "./alchemy": "./dist/alchemy.js",
+    "./cli": "./dist/cli.js",
+    "./dashboard/*": "./dashboard/*",
+    "./ui/*.css": "./ui/*.css",
+    "./ui/*": "./ui/*.tsx",
+    "./ui/foundation/runtime": "./ui/foundation/runtime.ts",
+    "./ui/foundation/types": "./ui/foundation/types.ts",
+    "./ui/graphene-logo.png": "./ui/graphene-logo.png"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-wallet.mjs && npm run typecheck:ui",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "typecheck:ui": "tsc -p tsconfig.ui.json"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "@tanstack/react-query": "^5.107.1",
+    "lucide-react": "^0.462.0",
+    "react-router-dom": "^7.18.5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "react-router-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "@tanstack/react-query": "5.107.1",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "lucide-react": "0.462.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blockchain-box/grph-node-manager.git"
+  }
+}

@@ -1,0 +1,53 @@
+.gr-guide {
+  --ink: light-dark(#3947be,#a9b5ff);
+  --line: color-mix(in srgb,currentColor 14%,transparent);
+  --tint: color-mix(in srgb,var(--ink) 9%,transparent);
+  display:grid; grid-template-columns: 220px minmax(0,1fr); gap:clamp(18px,3vw,48px);
+  align-items:start; font-size:14px;
+}
+.gr-guide .gr-topics {display:grid; gap:4px}
+.gr-guide button, .gr-guide .gr-topics a {display:flex; align-items:center; justify-content:flex-start; gap:10px; text-align:left; font:inherit; font-weight:550; color:inherit; background:none; border:0; border-radius:9px; padding:11px 12px; cursor:pointer; box-shadow:none; line-height:1.45; min-height:0}
+.gr-guide button:hover, .gr-guide .gr-topics a:hover {background:color-mix(in srgb,currentColor 6%,transparent)}
+.gr-guide button:focus-visible, .gr-guide a:focus-visible {outline:2px solid var(--ink); outline-offset:2px}
+.gr-guide .gr-topics span {font:12px ui-monospace,monospace; opacity:.72}
+.gr-guide .gr-topics a[aria-current=page] {color:var(--ink); background:var(--tint)}
+.gr-guide article {max-width:860px; min-width:0; overflow-wrap:anywhere}
+.gr-guide .gr-heading {display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line)}
+.gr-guide .gr-heading button {background:var(--ink); color:light-dark(white,#101532); padding:9px 14px; white-space:nowrap}
+.gr-guide .gr-heading button:hover {filter:brightness(1.09)}
+.gr-guide h2 {margin:0; font-size:clamp(20px,2vw,24px); font-weight:630; letter-spacing:-.03em; line-height:1.25}
+.gr-guide ol {margin:0; list-style:none; padding:0; counter-reset:step}
+.gr-guide li {position:relative; padding:20px 0 20px 43px; counter-increment:step}
+.gr-guide li+li {border-top:1px solid var(--line)}
+.gr-guide li:before {content:counter(step); position:absolute; left:0; top:19px; width:27px; height:27px; display:grid; place-items:center; border-radius:50%; font-weight:600; color:var(--ink); background:var(--tint)}
+.gr-guide h3 {font-size:16px; font-weight:620; margin:0 0 5px; line-height:1.5}
+.gr-guide p {color:inherit; line-height:1.72; max-width:76ch; font-size:14px; margin:0}
+.gr-guide li p {opacity:.85}
+.gr-guide b {font-weight:620}
+.gr-guide code {font: .92em ui-monospace,monospace; white-space:normal; color:inherit; background:var(--tint); padding:1px 4px; border-radius:4px}
+.gr-guide .gr-note {max-width:none; padding:14px 18px; background:var(--tint); border-left:3px solid var(--ink); border-radius:0 8px 8px 0}
+@media(max-width:1050px) {
+  .gr-guide {grid-template-columns:minmax(0,1fr)}
+  .gr-guide .gr-topics {display:flex; flex-wrap:wrap; gap:5px}
+  .gr-guide .gr-topics a {font-size:13px; padding:7px 9px; border:1px solid var(--line)}
+  .gr-guide .gr-topics span {display:none}
+}
+.gr-guide .gr-topics a {text-decoration:none}
+.gr-guide #gr-heading {scroll-margin-top:100px}
+.gr-guide article a, .gr-guide button.gr-shortcut {color:var(--ink);font-weight:550;text-decoration:underline;text-underline-offset:3px}
+.gr-guide button.gr-shortcut {padding:0;margin-top:8px;font-size:13px}
+.gr-guide article a:hover, .gr-guide button.gr-shortcut:hover {text-decoration-thickness:2px}
+.gr-guide figure {margin:16px 0 0;max-width:638px}
+.gr-guide .gr-shot {display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.gr-guide .gr-shot:hover {border-color:var(--ink)}
+.gr-guide .gr-shot img {display:block;width:100%;height:auto}
+.gr-guide figcaption, .gr-guide .gr-related {display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.gr-guide figcaption {margin-top:8px;font-size:13px;line-height:1.55}
+.gr-guide figcaption span {flex:1 1 200px;opacity:.82}
+.gr-guide .gr-related {margin:24px 0}
+@media(min-width:1051px) {
+  .gr-guide .gr-topics {position:sticky;top:96px}
+}
+@media(max-width:600px) {
+  .gr-guide figure {margin-left:-43px}
+}
