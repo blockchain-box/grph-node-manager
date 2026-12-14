@@ -184,7 +184,8 @@ for (const provider of ["hetzner", "digitalocean"])
       };
       script(
         "ssh",
-        "echo '" +
+        // Drain the worker payload before replying so Linux cannot race the writer.
+        "cat >/dev/null\necho '" +
           JSON.stringify({ stdout: JSON.stringify(inventory), stderr: "" }) +
           "'",
       );
